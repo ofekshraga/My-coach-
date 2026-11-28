@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המאמן שלי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f4;--card:#ffffff;--ink:#14201a;--muted:#5b6a61;--line:#dfe6e1;--accent:#1d9a54;--accent-ink:#ffffff;--accent-soft:#e2f4e9;--rest:#2d6cd4;--rest-soft:#e5edfb;--warn:#d9772f;--shadow:0 1px 2px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1411;--card:#17201b;--ink:#edf3ef;--muted:#98a79e;--line:#26312b;--accent:#35c476;--accent-ink:#05200f;--accent-soft:#163323;--rest:#5d95f2;--rest-soft:#15233a;--warn:#f0a05a;--shadow:none}}
+:root[data-theme="dark"]{--bg:#0e1411;--card:#17201b;--ink:#edf3ef;--muted:#98a79e;--line:#26312b;--accent:#35c476;--accent-ink:#05200f;--accent-soft:#163323;--rest:#5d95f2;--rest-soft:#15233a;--warn:#f0a05a;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Rubik,system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 96px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 16px}
+.logo{font-weight:800;font-size:22px;display:flex;align-items:center;gap:8px}
+.logo span{color:var(--accent)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+nav .in{display:flex;max-width:720px;width:100%}
+nav button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:10px 4px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button b{font-size:20px;line-height:1.2}
+nav button.on{color:var(--accent);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:19px;margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 20px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.block{width:100%}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.soft{background:var(--accent-soft);color:var(--accent)}
+.btn.sm{padding:8px 14px;font-size:15px}
+.btn:active{transform:scale(.98)}
+.tip{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.exlist{list-style:none;padding:0;margin:12px 0 16px}
+.exlist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.exlist li:last-child{border-bottom:0}
+.exlist .ic{width:38px;height:38px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:20px;flex:none}
+.exlist .nm{flex:1;font-weight:500}
+.exlist .am{color:var(--muted);font-size:14px;white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.week div{font-size:13px;color:var(--muted)}
+.week i{display:grid;place-items:center;margin:4px auto 0;width:36px;height:36px;border-radius:50%;font-style:normal;font-size:15px;border:2px solid var(--line);color:var(--muted)}
+.week i.train{border-color:var(--accent);color:var(--accent)}
+.week i.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.week i.today{box-shadow:0 0 0 3px var(--accent-soft)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:28px;font-weight:800}
+.stat span{color:var(--muted);font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:12px;color:var(--muted)}
+.bars s{display:block;width:100%;background:var(--accent);border-radius:6px 6px 2px 2px;min-height:3px;text-decoration:none}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .d{font-weight:700;min-width:54px}
+summary .t{flex:1}
+.today-tag{color:var(--accent);font-weight:700;font-size:13px}
+/* form */
+.field{margin-bottom:18px}
+.field>label,.field>.lbl{display:block;font-weight:700;margin-bottom:8px}
+input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:block;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.chips span small{display:block;color:var(--muted);font-size:12px}
+.chips input:checked+span{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* player */
+#player{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
+#player.show{display:flex}
+#player .top{padding:14px 16px 0;max-width:720px;width:100%;margin:0 auto}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.prog div{height:100%;background:var(--accent);transition:width .3s}
+#player .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;text-align:center;padding:16px;max-width:620px;width:100%;margin:0 auto;overflow:auto}
+.demo{width:min(280px,64vw);height:auto;display:block;margin:4px auto 0;flex:none}
+.demo.sm{width:96px;margin:0}
+.demo line{stroke-linecap:round;stroke-width:9;stroke:var(--accent)}
+.demo line.far{opacity:.35}
+.demo .hd{fill:var(--accent)}
+.demo line.gnd{stroke:var(--line);stroke-width:3;opacity:1}
+.demo .prop{fill:var(--line)}
+.demo .db{fill:var(--ink)}
+#player.rest .demo line{stroke:var(--rest)}
+#player.rest .demo .hd{fill:var(--rest)}
+#player.rest .demo line.gnd{stroke:var(--line)}
+#player .num{font-size:clamp(54px,15vw,100px);margin:6px 0 2px}
+#player .how{margin-top:10px;font-size:15px;color:var(--muted)}
+.cues{margin-top:12px;width:100%;max-width:440px;text-align:right}
+.cue{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);margin-bottom:6px;font-size:15px;transition:.25s}
+.cue.on{border-color:var(--accent);background:var(--accent-soft);font-weight:700;transform:scale(1.02)}
+.check{width:100%;max-width:460px;text-align:right;margin:14px 0 0}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.yn{display:flex;gap:6px;flex:none}
+.yn button{width:44px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.yn button.on.y{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.yn button.on.n{background:#e0523f;border-color:#e0523f;color:#fff}
+#pcam{display:none;position:relative;max-width:620px;width:calc(100% - 32px);margin:10px auto 0;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3;max-height:42vh;flex:none}
+#pcam.on{display:block}
+#pcam video,#pcam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.camhud{position:absolute;top:8px;right:8px;left:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.camhud span{background:rgba(0,0,0,.62);color:#fff;border-radius:10px;padding:4px 12px;font-weight:700;font-size:16px}
+.camhud span:empty{display:none}
+.camfb{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;background:rgba(0,0,0,.62);color:#fff;border-radius:10px;padding:6px 10px;font-size:15px;font-weight:500}
+.camfb:empty{display:none}
+.camfb.bad{background:rgba(214,110,40,.94)}
+.camfb.good{background:rgba(29,154,84,.92)}
+#player.cam-on .bigic{display:none}
+#player.cam-on .num{font-size:clamp(44px,13vw,84px);margin:4px 0 2px}
+#player.cam-on .exname{font-size:clamp(22px,6vw,30px)}
+#player.cam-on .how{margin-top:8px;font-size:14px}
+#player.cam-on .mid{padding-top:8px}
+.report{width:100%;max-width:460px;text-align:right;margin-top:16px}
+.rankic{font-size:42px;line-height:1}
+.xpbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.xpbar div{height:100%;background:var(--accent);border-radius:6px}
+.codebox{font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left;word-break:break-all;background:var(--bg);border:1px dashed var(--muted);border-radius:10px;padding:10px;font-size:13px;margin:10px 0;user-select:all}
+textarea{width:100%;min-height:76px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;resize:vertical}
+.lb li.me{background:var(--accent-soft);border-radius:12px;padding-inline:10px;border-bottom-color:transparent}
+.lb .pos{width:34px;text-align:center;font-weight:800;font-size:18px;flex:none}
+.lb .val{font-weight:800;white-space:nowrap}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin:10px 0 4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:500;padding:8px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:var(--shadow)}
+a.btn{text-decoration:none}
+.coach{max-width:620px;width:calc(100% - 32px);margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;text-align:center;font-size:17px;opacity:0;transform:translateY(8px);transition:.25s;flex:none;pointer-events:none}
+.coach.show{opacity:1;transform:none}
+#player.cam-on #pcam2{display:none}
+.grade{min-width:46px;text-align:center;font-weight:800;border-radius:10px;padding:4px 8px;flex:none}
+.ga{background:var(--accent-soft);color:var(--accent)}
+.gb{background:var(--rest-soft);color:var(--rest)}
+.gc{background:rgba(217,119,47,.16);color:var(--warn)}
+.gd{background:rgba(214,64,46,.16);color:#e0523f}
+.phase{font-size:15px;color:var(--muted);font-weight:500}
+.exname{font-size:clamp(26px,7vw,38px);font-weight:800;margin:6px 0 0}
+.bigic{font-size:56px;line-height:1}
+.num{font-size:clamp(72px,24vw,150px);font-weight:800;line-height:1;margin:14px 0 4px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.unit{font-size:18px;color:var(--muted)}
+.how{margin-top:18px;font-size:16px;max-width:480px}
+.how .tipline{display:block;margin-top:8px;color:var(--muted);font-size:15px}
+#player.rest .num{color:var(--rest)}
+#player.rest .prog div{background:var(--rest)}
+#player.rest{background:var(--rest-soft)}
+.nextup{margin-top:20px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:15px}
+#player .bot{padding:12px 16px 24px;max-width:620px;width:100%;margin:0 auto;display:flex;gap:10px}
+#player .bot .btn{flex:1}
+.x{background:none;border:0;color:var(--muted);font:inherit;font-size:15px;cursor:pointer;padding:4px}
+.rate{display:grid;gap:10px;width:100%;max-width:360px;margin-top:20px}
+#toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;opacity:0;transition:.3s;z-index:30;pointer-events:none;font-weight:500;max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hero{text-align:center;padding:24px 8px 8px}
+.hero .bigic{font-size:64px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav id="nav" style="display:none"><div class="in">
+  <button data-tab="today"><b>🏠</b>היום</button>
+  <button data-tab="plan"><b>📅</b>התוכנית</button>
+  <button data-tab="progress"><b>📈</b>התקדמות</button>
+  <button data-tab="friends"><b>👥</b>חברים</button>
+  <button data-tab="settings"><b>⚙️</b>הגדרות</button>
+</div></nav>
+<div id="player"></div>
+<div id="toast"></div>
+
+<script>
+/* ---------- storage ---------- */
+const KEY='coach.v1';
+function load(){try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return null}}
+let S=load()||{profile:null,history:[],intensity:1,voice:true};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- exercise library ---------- */
+const EX=[
+{id:'squat',n:'סקוואט',g:'legs',eq:'none',lv:0,k:'reps',b:12,ic:'🦵',how:'לעמוד ברוחב כתפיים, לשלוח את האגן אחורה ולרדת עד שהירכיים מקבילות לרצפה, ואז לעלות בדחיפה מהעקבים.',tip:'הברכיים בכיוון האצבעות, הגב ישר והחזה פתוח.'},
+{id:'lunge',n:'לאנג׳ים לסירוגין',g:'legs',eq:'none',lv:0,k:'reps',b:10,u:'לכל רגל',ic:'🦵',how:'צעד גדול קדימה, לרדת עד שהברך האחורית כמעט נוגעת ברצפה, לחזור ולהחליף רגל.',tip:'הברך הקדמית מעל הקרסול, לא לפניו.'},
+{id:'bridge',n:'גשר ישבן',g:'legs',eq:'none',lv:0,k:'reps',b:15,ic:'🍑',how:'לשכב על הגב עם ברכיים כפופות, להרים את האגן עד קו ישר מהכתפיים לברכיים, להחזיק שנייה ולרדת.',tip:'לכווץ את הישבן למעלה ולא לקשת את הגב התחתון.'},
+{id:'wallsit',n:'ישיבה על הקיר',g:'legs',eq:'none',lv:0,k:'time',b:30,ic:'🧱',how:'גב צמוד לקיר, לרדת עד זווית של 90° בברכיים ולהחזיק.',tip:'לנשום באופן רציף, המשקל על העקבים.'},
+{id:'calf',n:'הרמות עקבים',g:'legs',eq:'none',lv:0,k:'reps',b:18,ic:'🦶',how:'לעמוד זקוף, לעלות לאט על קצות האצבעות ולרדת בשליטה.',tip:'אפשר להיעזר בקיר לשיווי משקל.'},
+{id:'jumpsquat',n:'סקוואט קפיצה',g:'legs',eq:'none',lv:1,k:'reps',b:10,ic:'⚡',how:'סקוואט רגיל, ובעלייה לקפוץ למעלה ולנחות רך חזרה לסקוואט.',tip:'נחיתה שקטה על כל כף הרגל.'},
+{id:'gobletsquat',n:'סקוואט גביע עם משקולת',g:'legs',eq:'db',lv:0,k:'reps',b:12,ic:'🏋️',how:'להחזיק משקולת אחת צמוד לחזה ולבצע סקוואט עמוק.',tip:'המרפקים בין הברכיים בתחתית התנועה.'},
+{id:'rdl',n:'דדליפט רומני',g:'legs',eq:'db',lv:0,k:'reps',b:12,ic:'🏋️',how:'משקולות מול הירכיים, ברכיים מעט כפופות. לשלוח את האגן אחורה ולהוריד את המשקולות לאורך הרגליים עד אמצע השוק.',tip:'גב ישר לגמרי, להרגיש מתיחה בירך האחורית.'},
+{id:'pushup',n:'שכיבות סמיכה',g:'push',eq:'none',lv:0,k:'reps',b:10,ic:'💪',how:'ידיים מעט רחבות מהכתפיים, הגוף בקו ישר. לרדת עד שהחזה קרוב לרצפה ולדחוף חזרה.',tip:'קשה מדי? לבצע על הברכיים.'},
+{id:'inclinepush',n:'שכיבות סמיכה בשיפוע',g:'push',eq:'none',lv:0,k:'reps',b:12,ic:'💪',how:'ידיים על ספה, כיסא יציב או שולחן, ולבצע שכיבת סמיכה.',tip:'ככל שהמשטח גבוה יותר — קל יותר.'},
+{id:'dips',n:'מקבילים על כיסא',g:'push',eq:'none',lv:0,k:'reps',b:10,ic:'🪑',how:'ידיים על קצה כיסא יציב מאחור, לכופף מרפקים ולרדת, ואז לדחוף למעלה.',tip:'המרפקים מכוונים לאחור, לא לצדדים.'},
+{id:'pike',n:'שכיבות סמיכה פייק',g:'push',eq:'none',lv:1,k:'reps',b:8,ic:'🔺',how:'אגן גבוה בצורת V הפוכה, לכופף מרפקים ולהוריד את הראש לכיוון הרצפה.',tip:'מחזק כתפיים — לרדת לאט.'},
+{id:'floorpress',n:'לחיצת חזה על הרצפה',g:'push',eq:'db',lv:0,k:'reps',b:12,ic:'🏋️',how:'שכיבה על הגב עם משקולת בכל יד, לדחוף למעלה עד יישור המרפקים.',tip:'להוריד עד שהמרפקים נוגעים קלות ברצפה.'},
+{id:'shoulderpress',n:'לחיצת כתפיים',g:'push',eq:'db',lv:0,k:'reps',b:10,ic:'🏋️',how:'משקולות בגובה הכתפיים, לדחוף מעל הראש ולחזור בשליטה.',tip:'בטן אסופה, לא לקשת את הגב.'},
+{id:'superman',n:'סופרמן',g:'pull',eq:'none',lv:0,k:'reps',b:12,ic:'🦸',how:'שכיבה על הבטן, להרים יחד ידיים, חזה ורגליים מהרצפה, להחזיק שנייה ולרדת.',tip:'מבט לרצפה, צוואר ארוך.'},
+{id:'snowangel',n:'מלאך שלג הפוך',g:'pull',eq:'none',lv:0,k:'reps',b:10,ic:'👼',how:'שכיבה על הבטן עם ידיים מורמות מעט, להעביר אותן בקשת מהירכיים אל מעל הראש וחזרה.',tip:'לקרב את השכמות זו לזו לאורך כל התנועה.'},
+{id:'ytw',n:'Y-T-W על הבטן',g:'pull',eq:'none',lv:0,k:'reps',b:8,ic:'🔤',how:'שכיבה על הבטן, להרים ידיים בצורת Y, אחר כך T ואז W — זו חזרה אחת.',tip:'תנועה איטית, אגודלים כלפי מעלה.'},
+{id:'row1',n:'חתירה ביד אחת',g:'pull',eq:'db',lv:0,k:'reps',b:10,u:'לכל יד',ic:'🏋️',how:'יד וברך על ספה או כיסא, למשוך משקולת לכיוון המותן ולהוריד לאט.',tip:'למשוך עם המרפק, לא עם כף היד.'},
+{id:'bentrow',n:'חתירה בהטיה',g:'pull',eq:'db',lv:1,k:'reps',b:12,ic:'🏋️',how:'הטיה קדימה עם גב ישר, למשוך את שתי המשקולות לבטן ולהוריד.',tip:'לסחוט את השכמות למעלה.'},
+{id:'curl',n:'כפיפת מרפקים',g:'pull',eq:'db',lv:0,k:'reps',b:12,ic:'🏋️',how:'מרפקים צמודים לגוף, להרים את המשקולות לכתפיים ולהוריד לאט.',tip:'בלי תנופה מהגב.'},
+{id:'plank',n:'פלאנק',g:'core',eq:'none',lv:0,k:'time',b:30,ic:'🧘',how:'על האמות ועל קצות האצבעות, הגוף בקו ישר מהראש לעקבים.',tip:'לכווץ בטן וישבן, לא לתת לאגן לשקוע.'},
+{id:'deadbug',n:'דד באג',g:'core',eq:'none',lv:0,k:'reps',b:8,u:'לכל צד',ic:'🐞',how:'שכיבה על הגב, ידיים למעלה וברכיים ב-90°. להוריד לאט יד ורגל נגדית ולחזור.',tip:'הגב התחתון צמוד לרצפה כל הזמן.'},
+{id:'bicycle',n:'בטן אופניים',g:'core',eq:'none',lv:0,k:'reps',b:16,ic:'🚲',how:'שכיבה על הגב, להביא מרפק לברך הנגדית לסירוגין תוך יישור הרגל השנייה.',tip:'לאט ומבוקר עדיף על מהיר.'},
+{id:'sideplank',n:'פלאנק צידי',g:'core',eq:'none',lv:1,k:'time',b:30,u:'חצי לכל צד',ic:'📐',how:'על אמה אחת בצד, אגן מורם והגוף בקו ישר. להחליף צד באמצע.',tip:'קל יותר עם הברך התחתונה על הרצפה.'},
+{id:'legraise',n:'הרמות רגליים',g:'core',eq:'none',lv:1,k:'reps',b:10,ic:'🦵',how:'שכיבה על הגב, להרים רגליים ישרות ל-90° ולהוריד לאט בלי לגעת ברצפה.',tip:'ידיים מתחת לישבן לתמיכה.'},
+{id:'jacks',n:'ג׳אמפינג ג׳קס',g:'cardio',eq:'none',lv:0,k:'time',b:40,ic:'⭐',how:'לקפוץ לפתיחת רגליים עם ידיים מעל הראש, וחזרה.',tip:'בלי קפיצות? לפתוח רגל אחת בכל פעם.'},
+{id:'highknees',n:'הרמות ברכיים',g:'cardio',eq:'none',lv:0,k:'time',b:30,ic:'🏃',how:'ריצה במקום עם הרמת ברכיים לגובה המותן.',tip:'להניע ידיים ולנחות על קצות האצבעות.'},
+{id:'climbers',n:'מטפסי הרים',g:'cardio',eq:'none',lv:0,k:'time',b:30,ic:'⛰️',how:'מעמידת שכיבת סמיכה, להביא ברכיים לחזה לסירוגין בקצב.',tip:'הכתפיים מעל כפות הידיים.'},
+{id:'skaters',n:'קפיצות מחליק',g:'cardio',eq:'none',lv:0,k:'time',b:30,ic:'⛸️',how:'לקפוץ הצידה מרגל לרגל כמו מחליק על קרח.',tip:'לנחות רך עם ברך כפופה.'},
+{id:'burpee',n:'ברפי',g:'cardio',eq:'none',lv:1,k:'reps',b:8,ic:'🔥',how:'לרדת לשכיבת סמיכה, לחזור לסקוואט ולקפוץ למעלה עם ידיים מעל הראש.',tip:'אפשר לוותר על הקפיצה ועל שכיבת הסמיכה כדי להקל.'}
+];
+const WARM=[
+ {id:'march',n:'הליכה במקום',how:'הליכה במקום בקצב נעים עם הנעת ידיים.',ic:'🚶'},
+ {id:'armcircles',n:'סיבובי ידיים',how:'סיבובים גדולים עם הידיים — קדימה ואחר כך אחורה.',ic:'🔄'},
+ {id:'hipcircles',n:'סיבובי אגן וסקוואט קל',how:'סיבובי אגן, ואחריהם סקוואטים חצי-עומק לאט.',ic:'🌀'}
+];
+const COOL=[
+ {id:'hamstring',n:'מתיחת ירך אחורית',how:'רגל ישרה קדימה על העקב, הטיה קדימה עם גב ישר. להחליף רגל באמצע.',ic:'🧘'},
+ {id:'chest',n:'מתיחת חזה וכתפיים',how:'לשלב ידיים מאחורי הגב ולפתוח את החזה. נשימות עמוקות ואיטיות.',ic:'🌬️'}
+];
+
+/* technique cues per exercise: shown + spoken during the set, and used for the self-check score */
+const CUES={
+ squat:['ברכיים בכיוון האצבעות','לרדת עד שהירכיים מקבילות לרצפה','חזה פתוח וגב ישר'],
+ lunge:['ברך קדמית מעל הקרסול','לרדת עד שהברך האחורית כמעט נוגעת','גב זקוף לאורך כל הצעד'],
+ bridge:['לדחוף מהעקבים','לכווץ את הישבן למעלה','לא לקשת את הגב התחתון'],
+ wallsit:['זווית של 90° בברכיים','גב צמוד לקיר','לנשום ברציפות'],
+ calf:['לעלות עד קצות האצבעות','לרדת לאט ובשליטה','גוף זקוף'],
+ jumpsquat:['לרדת לסקוואט מלא','לנחות רך ושקט','ברכיים לא קורסות פנימה'],
+ gobletsquat:['משקולת צמודה לחזה','לרדת עמוק — מרפקים בין הברכיים','לדחוף מהעקבים'],
+ rdl:['גב ישר לגמרי','לשלוח את האגן אחורה','משקולות קרובות לרגליים'],
+ pushup:['גוף בקו ישר מהראש לעקבים','חזה קרוב לרצפה','מרפקים בזווית של 45° מהגוף'],
+ inclinepush:['גוף ישר כמו קרש','חזה עד קצה המשטח','ירידה איטית, דחיפה חזקה'],
+ dips:['מרפקים מכוונים לאחור','לרדת עד 90° במרפקים','כתפיים רחוקות מהאוזניים'],
+ pike:['אגן גבוה — צורת V הפוכה','הראש יורד בין הידיים','ירידה איטית'],
+ floorpress:['ליישר ידיים עד הסוף','להוריד לאט עד שהמרפקים נוגעים ברצפה','שכמות צמודות לרצפה'],
+ shoulderpress:['בטן אסופה, בלי לקשת את הגב','ליישר ידיים מעל הראש','להוריד עד גובה הכתפיים'],
+ superman:['להרים ידיים ורגליים יחד','להחזיק שנייה למעלה','מבט לרצפה'],
+ snowangel:['לקרב את השכמות','תנועה איטית ורחבה','ידיים מורמות מהרצפה'],
+ ytw:['אגודלים כלפי מעלה','לקרב שכמות בכל אות','תנועה איטית'],
+ row1:['למשוך עם המרפק','גב ישר ומקביל לרצפה','להוריד לאט'],
+ bentrow:['גב ישר בהטיה','למשוך לכיוון הבטן','לסחוט את השכמות למעלה'],
+ curl:['מרפקים צמודים לגוף','בלי תנופה מהגב','להוריד לאט עד הסוף'],
+ plank:['גוף בקו ישר','לכווץ בטן וישבן','לא לתת לאגן לשקוע'],
+ deadbug:['גב תחתון צמוד לרצפה','יד ורגל נגדיות','תנועה איטית'],
+ bicycle:['מרפק לברך הנגדית','לא למשוך את הצוואר','לאט ומבוקר'],
+ sideplank:['אגן מורם','גוף בקו ישר','כתף מעל המרפק'],
+ legraise:['רגליים ישרות','לא לגעת ברצפה למטה','גב תחתון צמוד לרצפה'],
+ jacks:['נחיתה על קצות האצבעות','ידיים עד מעל הראש','קצב קבוע'],
+ highknees:['ברכיים לגובה המותן','להניע ידיים','נחיתה על קצות האצבעות'],
+ climbers:['כתפיים מעל כפות הידיים','אגן נמוך','ברכיים לחזה בקצב'],
+ skaters:['נחיתה רכה על ברך כפופה','קפיצה רחבה לצד','גוף מעט קדימה'],
+ burpee:['ידיים לרצפה ליד הרגליים','גוף ישר בפלאנק','קפיצה עם ידיים למעלה'],
+ march:['להניע ידיים','לנשום עמוק'],armcircles:['סיבובים גדולים','להחליף כיוון באמצע'],hipcircles:['סיבובים איטיים','ברכיים רכות'],
+ hamstring:['גב ישר','להחליף רגל באמצע'],chest:['לפתוח את החזה','נשימות עמוקות']
+};
+
+/* ---------- demonstrator: an animated figure (side view) ----------
+   pose: t = torso lean from vertical (+ = forward/right), hip/knee/sh/el = [near, far] angles.
+   Segment angles: 0 = pointing down, 90 = forward, 180 = up. The figure is grounded on its lowest point. */
+const ST={t:0,sh:8,el:10}, SQD={t:40,hip:80,knee:100,sh:90}, PUP={t:65,hip:-65,sh:0}, PDN={t:78,hip:-78,sh:-80,el:50};
+const SUPB={t:-90,hip:140,knee:100,sh:90}, PRN={t:90,hip:-90,sh:90};
+const ANIM={
+ squat:{f:[{...ST,sh:20},SQD]},
+ gobletsquat:{db:1,f:[{t:0,sh:15,el:150},{...SQD,sh:60,el:110}]},
+ jumpsquat:{d:600,f:[SQD,{...ST,sh:165,up:24},{...ST,sh:40}]},
+ wallsit:{d:1600,wall:1,f:[{t:0,hip:90,knee:90,sh:5},{t:0,hip:88,knee:88,sh:5}]},
+ lunge:{f:[ST,{t:4,hip:[80,-20],knee:[80,60],sh:10,el:20}]},
+ bridge:{anchor:'sh',ax:70,f:[SUPB,{t:-115.6,hip:115.6,knee:115.6,sh:90}]},
+ calf:{d:700,f:[ST,{...ST,up:9}]},
+ pushup:{anchor:'wr',ax:170,f:[PUP,PDN]},
+ inclinepush:{anchor:'wr',ax:170,bench:1,f:[{t:45,hip:-45,sh:0},{t:58,hip:-58,sh:-70,el:45}]},
+ pike:{anchor:'wr',ax:160,f:[{t:130,hip:-40,sh:15},{t:140,hip:-35,sh:-30,el:60}]},
+ dips:{anchor:'wr',ax:95,ay:126,bench:1,f:[{t:0,hip:80,knee:80,sh:-15},{t:0,hip:95,knee:54,sh:-75,el:85}]},
+ floorpress:{anchor:'sh',ax:90,db:1,f:[{...SUPB,sh:180,el:0},{...SUPB,sh:270,el:-90}]},
+ shoulderpress:{db:1,f:[{t:0,sh:20,el:150},{t:0,sh:178,el:0}]},
+ curl:{db:1,f:[{t:0,sh:3,el:0},{t:0,sh:8,el:140}]},
+ row1:{db:1,f:[{t:70,hip:15,knee:25,sh:0},{t:70,hip:15,knee:25,sh:-60,el:80}]},
+ bentrow:{db:1,f:[{t:70,hip:15,knee:25,sh:0},{t:70,hip:15,knee:25,sh:-60,el:80}]},
+ rdl:{db:1,d:1300,f:[{t:0,sh:0},{t:75,hip:8,knee:14,sh:0}]},
+ superman:{anchor:'hip',ax:110,f:[PRN,{t:78,hip:-100,sh:105}]},
+ snowangel:{anchor:'hip',ax:110,d:900,f:[{t:86,hip:-90,sh:-80},{t:86,hip:-90,sh:-180},{t:86,hip:-90,sh:-270}]},
+ ytw:{anchor:'hip',ax:110,d:900,f:[{t:86,hip:-90,sh:120},{t:86,hip:-90,sh:180},{t:86,hip:-90,sh:200,el:-70}]},
+ plank:{anchor:'wr',ax:185,d:1600,f:[{t:77,hip:-77,sh:0,el:90},{t:76,hip:-76,sh:0,el:90}]},
+ sideplank:{anchor:'wr',ax:185,d:1600,f:[{t:77,hip:-77,sh:[0,180],el:[90,0]},{t:75,hip:-75,sh:[0,180],el:[90,0]}]},
+ deadbug:{anchor:'hip',ax:120,d:900,f:[{t:-90,hip:180,knee:90,sh:180},{t:-90,hip:[180,100],knee:[90,0],sh:[250,180]},{t:-90,hip:180,knee:90,sh:180},{t:-90,hip:[100,180],knee:[0,90],sh:[180,250]}]},
+ bicycle:{anchor:'hip',ax:120,d:800,f:[{t:-75,hip:[150,105],knee:[110,0],sh:200,el:140},{t:-75,hip:[105,150],knee:[0,110],sh:200,el:140}]},
+ legraise:{anchor:'hip',ax:110,d:1200,f:[{t:-90,hip:95,sh:90},{t:-90,hip:180,sh:90}]},
+ jacks:{d:450,f:[{t:0,hip:[14,-14],sh:175,up:6},{t:0,sh:5}]},
+ highknees:{d:380,f:[{t:0,hip:[90,0],knee:[90,0],sh:[-40,40],el:80},{t:0,hip:[0,90],knee:[0,90],sh:[40,-40],el:80}]},
+ climbers:{anchor:'wr',ax:175,d:400,f:[{...PUP,hip:[30,-65],knee:[110,0]},{...PUP,hip:[-65,30],knee:[0,110]}]},
+ skaters:{d:600,f:[{t:30,hip:[40,-50],knee:[70,40],sh:[-40,60],el:20},{t:30,hip:[-50,40],knee:[40,70],sh:[60,-40],el:20}]},
+ burpee:{d:550,ax:70,f:[ST,{t:50,hip:85,knee:110,sh:15},PUP,{t:50,hip:85,knee:110,sh:15},{...ST,sh:170,up:20}]},
+ march:{d:600,f:[{t:0,hip:[55,0],knee:[70,0],sh:[-25,25],el:40},{t:0,hip:[0,55],knee:[0,70],sh:[25,-25],el:40}]},
+ armcircles:{d:380,cycle:1,f:[{t:0,sh:0},{t:0,sh:120},{t:0,sh:240},{t:0,sh:360}]},
+ hipcircles:{d:900,f:[{t:-8,hip:8,knee:10,sh:30,el:60},{t:8,hip:25,knee:40,sh:30,el:60}]},
+ hamstring:{d:1600,f:[{t:50,hip:[35,-8],knee:[0,20],sh:70},{t:58,hip:[35,-8],knee:[0,20],sh:80}]},
+ chest:{d:1600,f:[{t:-4,sh:-35},{t:-8,sh:-50}]},
+ _idle:{d:1600,f:[ST,{...ST,sh:12}]}
+};
+const R2=Math.PI/180, pair=v=>Array.isArray(v)?v:[v||0,v||0];
+function norm(f){return {t:f.t||0,up:f.up||0,hip:pair(f.hip),knee:pair(f.knee),sh:pair(f.sh),el:pair(f.el)}}
+function lerpF(a,b,u){const o={t:a.t+(b.t-a.t)*u,up:a.up+(b.up-a.up)*u};['hip','knee','sh','el'].forEach(k=>o[k]=[0,1].map(i=>a[k][i]+(b[k][i]-a[k][i])*u));return o}
+const GY=168;
+function posed(spec,f){
+  const seg=(o,a,l)=>({x:o.x+Math.sin(a*R2)*l,y:o.y+Math.cos(a*R2)*l});
+  const hip={x:0,y:0},sh={x:Math.sin(f.t*R2)*50,y:-Math.cos(f.t*R2)*50},head={x:sh.x+Math.sin(f.t*R2)*15,y:sh.y-Math.cos(f.t*R2)*15};
+  const legs=[0,1].map(i=>{const k=seg(hip,f.hip[i],38);return {k,a:seg(k,f.hip[i]-f.knee[i],38)}});
+  const arms=[0,1].map(i=>{const e=seg(sh,f.sh[i],28);return {e,w:seg(e,f.sh[i]+f.el[i],26)}});
+  const anc=spec.anchor==='wr'?arms[0].w:spec.anchor==='sh'?sh:spec.anchor==='hip'?hip:legs[0].a;
+  const pts=[hip,sh,...legs.flatMap(l=>[l.k,l.a]),...arms.flatMap(a=>[a.e,a.w])];
+  const dx=(spec.ax||120)-anc.x, dy=spec.ay!=null?spec.ay-anc.y:GY-Math.max(head.y+10,...pts.map(p=>p.y))-f.up;
+  const mv=p=>({x:p.x+dx,y:p.y+dy});
+  return {hip:mv(hip),sh:mv(sh),head:mv(head),legs:legs.map(l=>({k:mv(l.k),a:mv(l.a)})),arms:arms.map(a=>({e:mv(a.e),w:mv(a.w)}))};
+}
+function propsSvg(spec){ // static props, placed from the first frame
+  if(spec._p!=null)return spec._p;
+  const j=posed(spec,norm(spec.f[0]));let s='';
+  if(spec.bench){const w=j.arms[0].w;s+=`<rect class="prop" x="${(w.x-20).toFixed(1)}" y="${(w.y+4).toFixed(1)}" width="40" height="${Math.max(0,GY-w.y-4).toFixed(1)}" rx="3"/>`}
+  if(spec.wall){const x=Math.min(j.hip.x,j.sh.x)-12;s+=`<rect class="prop" x="${(x-6).toFixed(1)}" y="14" width="6" height="${GY-14}"/>`}
+  return spec._p=s;
+}
+function drawFig(svg,spec,f){
+  const j=posed(spec,f),n=v=>v.toFixed(1);
+  const L=(a,b,c)=>`<line class="${c}" x1="${n(a.x)}" y1="${n(a.y)}" x2="${n(b.x)}" y2="${n(b.y)}"/>`;
+  const DB=w=>`<rect class="db" x="${n(w.x-10)}" y="${n(w.y-3)}" width="20" height="6" rx="2"/>`;
+  let s=`<line class="gnd" x1="0" y1="${GY+5}" x2="240" y2="${GY+5}"/>`+propsSvg(spec);
+  s+=L(j.hip,j.legs[1].k,'far')+L(j.legs[1].k,j.legs[1].a,'far')+L(j.sh,j.arms[1].e,'far')+L(j.arms[1].e,j.arms[1].w,'far');
+  if(spec.db)s+=DB(j.arms[1].w);
+  s+=L(j.hip,j.sh,'near')+L(j.hip,j.legs[0].k,'near')+L(j.legs[0].k,j.legs[0].a,'near')+`<circle class="hd" cx="${n(j.head.x)}" cy="${n(j.head.y)}" r="11"/>`;
+  s+=L(j.sh,j.arms[0].e,'near')+L(j.arms[0].e,j.arms[0].w,'near');
+  if(spec.db)s+=DB(j.arms[0].w);
+  svg.innerHTML=s;
+}
+let demoRaf=0;
+function demoLoop(ts){
+  demoRaf=requestAnimationFrame(demoLoop);
+  if(!P)return;
+  PL.querySelectorAll('svg.demo').forEach(svg=>{
+    const spec=ANIM[svg.dataset.ex]||ANIM._idle,fr=spec.f,dur=spec.d||1100,n=spec.cycle?fr.length-1:fr.length;
+    const ph=(ts%(n*dur))/dur,i=Math.floor(ph),u=ph-i,e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    drawFig(svg,spec,lerpF(norm(fr[i]),norm(fr[(i+1)%fr.length]),e));
+  });
+}
+const TIPS=[
+ 'עקביות מנצחת עוצמה: שלושה אימונים בינוניים בשבוע עדיפים על אימון אחד מטורף.',
+ 'לשתות כוס מים לפני האימון ואחריו — גם התייבשות קלה מורידה ביצועים.',
+ 'טכניקה קודם, משקל אחר כך. תנועה נקייה מונעת פציעות.',
+ 'שינה של 7–9 שעות היא חלק מהאימון. השריר נבנה במנוחה.',
+ 'כאב חד או פתאומי? לעצור. מאמץ ושריפה בשריר — זה בסדר.',
+ 'חלבון בכל ארוחה עוזר להתאוששות ולבניית שריר.',
+ 'בימי מנוחה, הליכה של 20–30 דקות עושה פלאים.',
+ 'לנשוף במאמץ ולשאוף בחזרה — הנשימה היא חלק מהתרגיל.',
+ 'ההתקדמות לא תמיד לינארית. מה שחשוב זה להופיע.'
+];
+const MASS_TIPS=[
+ 'כדי לעלות במסה צריך לאכול קצת יותר קלוריות ממה ששורפים — עודף של כ-250–400 ביום מספיק.',
+ 'חלבון לבניית מסה: בערך 1.6–2 גרם לכל ק״ג משקל גוף ביום, מחולק על פני הארוחות.',
+ 'ארוחה עם חלבון ופחמימה תוך שעתיים אחרי האימון עוזרת לשריר להתאושש ולגדול.',
+ 'בניית מסה דורשת סבלנות: עלייה של חצי ק״ג בחודש היא קצב מצוין.',
+ 'כשהתרגילים נהיים קלים — לדרג "קל מדי" בסוף האימון, כדי שהעומס יעלה. ככה השריר ממשיך לגדול.'
+];
+const GOALS={fatloss:'ירידה במשקל',fitness:'כושר כללי',strength:'כוח ושריר',mass:'עלייה במסה'};
+const LEVELS=['מתחיל/ה','בינוני/ת','מתקדם/ת'];
+const DAYNAMES=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DAYSHORT=['א','ב','ג','ד','ה','ו','ש'];
+const DAY_SETS={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5]};
+const SPLITS={2:['full','full'],3:['full','full','full'],4:['upper','lower','upper','lower'],5:['full','upper','lower','cardio','full'],6:['upper','lower','cardio','upper','lower','full']};
+const FOCUS={
+ full:['legs','push','pull','core','legs','cardio','push','core','pull','legs'],
+ upper:['push','pull','push','pull','core','push','pull','core','cardio','core'],
+ lower:['legs','legs','core','legs','cardio','core','legs','core','cardio','legs'],
+ cardio:['cardio','core','cardio','legs','cardio','core','cardio','core','legs','cardio']
+};
+const FOCUS_NAME={full:'גוף מלא',upper:'פלג גוף עליון',lower:'רגליים וישבן',cardio:'קרדיו וליבה'};
+
+/* ---------- helpers ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function weekStart(d){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-x.getDay());return x}
+function weekNum(){return Math.max(0,Math.floor((weekStart(new Date())-weekStart(new Date(S.profile.createdAt)))/(7*864e5)))}
+const fmt=s=>s>=60?`${Math.floor(s/60)}:${pad(s%60)}`:String(s);
+function toast(t,ms){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),ms||2800)}
+
+/* ---------- plan builder ---------- */
+function pick(group,used,off){
+  const p=S.profile;
+  const c=EX.filter(e=>e.g===group&&e.lv<=p.level&&(e.eq==='none'||p.equip==='db')&&!used.has(e.id));
+  return c.length?c[off%c.length]:null;
+}
+function buildWorkout(idx){
+  const p=S.profile, mass=p.goal==='mass';
+  let split=SPLITS[p.days][idx];
+  if(mass&&split==='cardio')split='full';
+  let focus=FOCUS[split].slice();
+  if(p.goal==='fatloss'&&split!=='cardio'){focus.splice(2,0,'cardio');focus.splice(6,0,'cardio')}
+  if(mass){const sub={lower:'legs',upper:'push',full:'pull'}[split];focus=focus.map(g=>g==='cardio'?sub:g)} // mass: strength work instead of cardio
+  const count=(mass?{15:4,30:4,45:6}:{15:4,30:6,45:8})[p.minutes]; // mass: fewer exercises, more sets
+  let sets=[2,3,4][p.level]; if(mass)sets=Math.min(4,sets+1); if(p.minutes===15)sets=Math.min(sets,2);
+  const lf=[0.8,1,1.25][p.level], wk=weekNum();
+  const rest=({fatloss:30,fitness:45,strength:60,mass:75}[p.goal])+(p.level===0?10:0);
+  const used=new Set(), gc={}, items=[];
+  for(let i=0;items.length<count&&i<focus.length+10;i++){
+    const g=focus[i%focus.length]; gc[g]=(gc[g]||0)+1;
+    let ex=pick(g,used,idx*2+wk+gc[g]-1);
+    if(!ex) for(const fg of ['core','legs','push','cardio','pull']){ex=pick(fg,used,idx+wk);if(ex)break}
+    if(!ex)break;
+    used.add(ex.id);
+    const amount=ex.k==='reps'?Math.max(4,Math.round(ex.b*lf*S.intensity)):Math.max(15,Math.round(ex.b*lf*S.intensity/5)*5);
+    items.push({ex,sets,amount,rest});
+  }
+  let sec=90+60;
+  items.forEach(it=>{const w=it.ex.k==='reps'?it.amount*3*(it.ex.u?2:1):it.amount;sec+=it.sets*(w+it.rest)});
+  return {idx,split,title:`אימון ${idx+1} מתוך ${p.days} · ${FOCUS_NAME[split]}`,items,min:Math.round(sec/60)};
+}
+const amountText=it=>it.ex.k==='reps'?`${it.sets}×${it.amount}${it.ex.u?' '+it.ex.u:''}`:`${it.sets}×${it.amount} שנ׳${it.ex.u?' ('+it.ex.u+')':''}`;
+
+/* ---------- ranks & XP (computed from history, so it can't drift) ---------- */
+const RANKS=[{n:'מתחיל/ה',ic:'🌱',x:0},{n:'ברונזה',ic:'🥉',x:300},{n:'כסף',ic:'🥈',x:900},{n:'זהב',ic:'🥇',x:2000},{n:'יהלום',ic:'💎',x:4000},{n:'אלוף/ה',ic:'🏆',x:7000},{n:'אגדה',ic:'👑',x:12000}];
+function techAvg(h){const t=h.tech||[];return t.length?Math.round(t.reduce((a,r)=>a+r.s,0)/t.length):null}
+function xpOf(h){const ta=techAvg(h);return 50+2*Math.min(h.m,90)+(ta!=null?Math.round(ta/4):0)}
+const weekKey=d=>dkey(weekStart(new Date(d+'T12:00')));
+function totalXP(){
+  let x=0;const wk={};
+  S.history.forEach(h=>{x+=xpOf(h);const k=weekKey(h.d);wk[k]=(wk[k]||0)+1});
+  Object.values(wk).forEach(c=>{if(c>=S.profile.days)x+=100});
+  return x;
+}
+function rankOf(x){let i=0;RANKS.forEach((r,j)=>{if(x>=r.x)i=j});const r=RANKS[i],nx=RANKS[i+1];return {i,r,nx,pct:nx?Math.round((x-r.x)/(nx.x-r.x)*100):100}}
+function weekStreak(){
+  const cnt={};S.history.forEach(h=>{const k=weekKey(h.d);cnt[k]=(cnt[k]||0)+1});
+  let s=0;const a=weekStart(new Date());
+  for(let i=0;i<520;i++){const c=cnt[dkey(a)]||0;if(c>=S.profile.days)s++;else if(i>0)break;a.setDate(a.getDate()-7)}
+  return s;
+}
+const nf=n=>Number(n).toLocaleString('he-IL');
+function rankCard(){
+  const x=totalXP(),k=rankOf(x),st=weekStreak();
+  return `<div class="card"><div class="row between"><div class="row"><span class="rankic">${k.r.ic}</span><div><div class="muted small">הדרגה שלי</div><b style="font-size:21px">${k.r.n}</b></div></div>
+  <div style="text-align:left"><b style="font-size:19px">${nf(x)} XP</b>${st?`<div class="small">🔥 ${st} שבועות ברצף</div>`:''}</div></div>
+  <div class="xpbar"><div style="width:${k.pct}%"></div></div>
+  <div class="muted small">${k.nx?`עוד ${nf(k.nx.x-x)} XP לדרגת ${k.nx.ic} ${k.nx.n}`:'הגעת לדרגה הגבוהה ביותר! 👑'}</div></div>`;
+}
+
+/* ---------- friend codes ---------- */
+function myUid(){if(!S.uid){S.uid=Math.random().toString(36).slice(2,10);save()}return S.uid}
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+function chk(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%46656;return h.toString(36).padStart(3,'0')}
+function myCard(){
+  const ts=S.history.map(techAvg).filter(v=>v!=null).slice(-5);
+  return {i:myUid(),n:S.profile.name||'חבר/ה',x:totalXP(),w:S.history.length,k:thisWeekDone().length,g:S.profile.days,s:weekStreak(),t:ts.length?Math.round(ts.reduce((a,b)=>a+b,0)/ts.length):null,d:dkey(new Date())};
+}
+function myCode(){const p=b64e(JSON.stringify(myCard()));return 'FIT1-'+p+'.'+chk(p)}
+function parseCode(text){
+  const m=String(text).match(/FIT1-([A-Za-z0-9_-]+)\.([0-9a-z]{3})/);
+  if(!m)return {err:'לא נמצא קוד. קוד של חבר/ה מתחיל ב-FIT1-'};
+  if(chk(m[1])!==m[2])return {err:'הקוד לא שלם — כדאי להעתיק אותו שוב'};
+  try{
+    const o=JSON.parse(b64d(m[1])),num=(v,mx)=>{v=+v;return isFinite(v)?Math.max(0,Math.min(mx,Math.round(v))):0};
+    if(!o||typeof o.i!=='string')throw 0;
+    return {f:{i:o.i.slice(0,12),n:String(o.n||'חבר/ה').slice(0,30),x:num(o.x,1e6),w:num(o.w,1e5),k:num(o.k,7),g:num(o.g,7)||3,s:num(o.s,520),t:o.t==null?null:num(o.t,100),d:/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:dkey(new Date())}};
+  }catch(e){return {err:'הקוד לא תקין'}}
+}
+
+/* ---------- views ---------- */
+let TAB='today';
+const app=document.getElementById('app'), nav=document.getElementById('nav');
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b){TAB=b.dataset.tab;render();window.scrollTo(0,0)}});
+
+function render(){
+  if(!S.profile){nav.style.display='none';app.innerHTML=viewSetup(true);bindSetup(true);return}
+  nav.style.display='';
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tab===TAB));
+  const head=`<header><div class="logo">🏋️ המאמן <span>שלי</span></div><span class="pill">${GOALS[S.profile.goal]}</span></header>`;
+  app.innerHTML=head+({today:viewToday,plan:viewPlan,progress:viewProgress,friends:viewFriends,settings:()=>viewSetup(false)}[TAB])();
+  if(TAB==='settings')bindSetup(false);
+  if(TAB==='friends')bindFriends();
+  app.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>startWorkout(+b.dataset.start));
+}
+
+function thisWeekDone(){const ws=dkey(weekStart(new Date()));return S.history.filter(h=>h.d>=ws)}
+function nextIdx(){const last=S.history[S.history.length-1];return last?(last.idx+1)%S.profile.days:0}
+
+function weekStrip(){
+  const today=new Date().getDay(), ws=weekStart(new Date()), done=new Set(thisWeekDone().map(h=>new Date(h.d+'T12:00').getDay()));
+  const train=DAY_SETS[S.profile.days];
+  return `<div class="week">${DAYSHORT.map((d,i)=>`<div>${d}<i class="${done.has(i)?'done':train.includes(i)?'train':''} ${i===today?'today':''}">${done.has(i)?'✓':new Date(ws.getTime()+i*864e5).getDate()}</i></div>`).join('')}</div>`;
+}
+
+function workoutCard(w,label){
+  return `<div class="card"><div class="row between"><span class="muted small">${label}</span><span class="pill">⏱ כ-${w.min} דק׳ · ${w.items.length} תרגילים</span></div>
+  <h2 style="margin-top:6px">${w.title}</h2>
+  <ul class="exlist">${w.items.map(it=>`<li><span class="ic">${it.ex.ic}</span><span class="nm">${it.ex.n}</span><span class="am">${amountText(it)}</span></li>`).join('')}</ul>
+  <button class="btn block" data-start="${w.idx}">▶ התחלת אימון</button></div>`;
+}
+
+function viewToday(){
+  const p=S.profile, h=new Date().getHours();
+  const hi=h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+  const dow=new Date().getDay(), idx=DAY_SETS[p.days].indexOf(dow);
+  const doneToday=S.history.some(x=>x.d===dkey(new Date()));
+  const pool=p.goal==='mass'?MASS_TIPS.concat(TIPS.slice(0,4)):TIPS;
+  const tip=pool[Math.floor(Date.now()/864e5)%pool.length];
+  const wd=thisWeekDone().length;
+  let main;
+  if(doneToday){
+    main=`<div class="card hero"><div class="bigic">🎉</div><h2 style="margin-top:10px">האימון של היום הושלם!</h2><p class="muted">כל הכבוד. עכשיו מים, אוכל טוב ושינה — ונתראה באימון הבא.</p><button class="btn ghost sm" data-start="${nextIdx()}">עוד אימון בכל זאת</button></div>`;
+  }else if(idx>=0){
+    main=workoutCard(buildWorkout(idx),'האימון של היום');
+  }else{
+    const n=buildWorkout(nextIdx());
+    main=`<div class="card hero"><div class="bigic">😌</div><h2 style="margin-top:10px">היום יום מנוחה</h2><p class="muted">הגוף מתחזק דווקא במנוחה. הליכה קלה של 20–30 דקות או מתיחות — מעולה.</p></div>`+workoutCard(n,'יש אנרגיה? אפשר להקדים את האימון הבא');
+  }
+  return `<h1>${hi}${p.name?', '+esc(p.name):''} 👋</h1>
+  <p class="muted" style="margin:0 0 14px">השבוע: ${wd} מתוך ${p.days} אימונים${wd>=p.days?' — יעד שבועי הושג! 🔥':''}</p>
+  ${rankCard()}
+  <div class="card">${weekStrip()}</div>
+  ${main}
+  <div class="tip">💡 <b>טיפ מהמאמן:</b> ${tip}</div>`;
+}
+
+function viewPlan(){
+  const p=S.profile, train=DAY_SETS[p.days], today=new Date().getDay();
+  const rows=DAYNAMES.map((dn,i)=>{
+    const k=train.indexOf(i), tag=i===today?'<span class="today-tag">היום</span>':'';
+    if(k<0)return `<details><summary><span class="d">${dn}</span><span class="t muted">מנוחה / הליכה קלה</span>${tag}</summary><p class="muted small" style="margin:0 0 12px">יום התאוששות. אפשר הליכה, מתיחות או פשוט לנוח.</p></details>`;
+    const w=buildWorkout(k);
+    return `<details ${i===today?'open':''}><summary><span class="d">${dn}</span><span class="t">${w.title} <span class="muted small">· כ-${w.min} דק׳</span></span>${tag}<span class="muted">▾</span></summary>
+    <ul class="exlist" style="margin-top:0">${w.items.map(it=>`<li><span class="ic">${it.ex.ic}</span><span class="nm">${it.ex.n}<br><span class="muted small">${it.ex.tip}</span></span><span class="am">${amountText(it)}</span></li>`).join('')}</ul>
+    <button class="btn soft sm" data-start="${k}" style="margin-bottom:14px">▶ התחלת האימון הזה</button></details>`;
+  }).join('');
+  return `<h1>התוכנית השבועית</h1><p class="muted" style="margin:0 0 14px">${p.days} אימונים בשבוע · ${p.minutes} דקות · ${p.equip==='db'?'עם משקולות':'משקל גוף'} · רמה: ${LEVELS[p.level]}<br>התרגילים מתחלפים כל שבוע, והעומס מתעדכן לפי הדירוג שלך אחרי כל אימון.</p><div class="card" style="padding-top:6px;padding-bottom:6px">${rows}</div>`;
+}
+
+function viewProgress(){
+  const H=S.history, tot=H.length, mins=H.reduce((a,h)=>a+h.m,0);
+  const ws=weekStart(new Date()), weeks=[];
+  for(let i=7;i>=0;i--){const a=new Date(ws.getTime()-i*7*864e5),b=new Date(a.getTime()+7*864e5);weeks.push({l:i===0?'השבוע':`${a.getDate()}/${a.getMonth()+1}`,c:H.filter(h=>{const d=new Date(h.d+'T12:00');return d>=a&&d<b}).length})}
+  const mx=Math.max(S.profile.days,...weeks.map(w=>w.c));
+  // streak of consecutive weeks hitting the goal (current week counts if already hit)
+  let streak=0;for(let i=weeks.length-1;i>=0;i--){if(weeks[i].c>=S.profile.days)streak++;else if(i===weeks.length-1)continue;else break}
+  const rl={easy:'קל מדי',ok:'בדיוק',hard:'קשה מדי'};
+  const tm={};H.forEach(h=>(h.tech||[]).forEach(t=>{const x=tm[t.id]||(tm[t.id]={n:t.n,s:[]});x.s.push(t.s);x.issue=t.issue}));
+  const tl=Object.values(tm).map(t=>({...t,last:t.s[t.s.length-1],diff:t.s.length>1?t.s[t.s.length-1]-t.s[0]:null})).sort((a,b)=>a.last-b.last);
+  const techCard=`<div class="card"><h2>🎯 ציוני טכניקה</h2>${tl.length?`<p class="muted small" style="margin:0">מהנמוך לגבוה — מה שלמעלה הכי כדאי לשפר.</p><ul class="exlist">${tl.map(t=>`<li><span class="nm">${t.n}<br><span class="muted small">${t.issue?'⚠️ '+t.issue:'✓ בלי הערות באימון האחרון'}</span></span>${t.diff?`<span class="small" style="color:${t.diff>0?'var(--accent)':'var(--warn)'}">${t.diff>0?'▲ +':'▼ '}${t.diff}</span>`:''}<span class="grade ${gcls(t.last)}">${t.last}</span></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">עוד אין נתונים. כדי לקבל ציון טכניקה לכל תרגיל, לסמן ✓/✗ בבדיקת הטכניקה שמופיעה במנוחה אחרי כל תרגיל.</p>'}</div>`;
+  const xNow=totalXP(),rk=rankOf(xNow).i;
+  const ranksCard=`<div class="card"><h2>🏅 הדרגות</h2><ul class="exlist" style="margin:0">${RANKS.map((r,i)=>`<li style="${i===rk?'background:var(--accent-soft);border-radius:12px;padding-inline:10px':i>rk?'opacity:.55':''}"><span class="ic">${r.ic}</span><span class="nm">${r.n}${i===rk?' <span class="today-tag">← אני כאן</span>':''}</span><span class="am">${nf(r.x)} XP</span></li>`).join('')}</ul>
+   <div class="tip small" style="margin-top:10px"><b>איך צוברים XP:</b> 50 על כל אימון · 2 לכל דקת אימון · עד 25 בונוס על טכניקה (לפי בדיקת הטכניקה) · 100 בונוס על כל שבוע שעומדים בו ביעד</div></div>`;
+  return `<h1>ההתקדמות שלי</h1><p class="muted" style="margin:0 0 14px">כל אימון נספר. ככה זה נראה עד עכשיו:</p>
+  ${rankCard()}
+  <div class="stats">
+   <div class="stat"><b>${tot}</b><span>אימונים בסך הכול</span></div>
+   <div class="stat"><b>${mins}</b><span>דקות אימון</span></div>
+   <div class="stat"><b>${thisWeekDone().length}/${S.profile.days}</b><span>השבוע</span></div>
+   <div class="stat"><b>${Math.round(S.intensity*100)}%</b><span>רמת עומס נוכחית</span></div>
+  </div>
+  <div class="card"><div class="row between"><h2 style="margin:0">אימונים בשבוע</h2>${streak?`<span class="pill">🔥 ${streak} שבועות ברצף ביעד</span>`:''}</div>
+  <div class="bars">${weeks.map(w=>`<div><span>${w.c||''}</span><s style="height:${w.c/mx*80}%"></s>${w.l}</div>`).join('')}</div></div>
+  ${techCard}
+  ${ranksCard}
+  <div class="card"><h2>אימונים אחרונים</h2>${tot?`<ul class="hist">${H.slice(-12).reverse().map(h=>`<li><span>${h.t}<br><span class="muted small">${new Date(h.d+'T12:00').toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'numeric'})}</span></span><span class="muted small" style="text-align:left">${h.m} דק׳<br>${rl[h.r]||''}</span></li>`).join('')}</ul>`:'<p class="muted">עוד אין אימונים. האימון הראשון מחכה בלשונית "היום".</p>'}</div>`;
+}
+
+let LB='all';
+function viewFriends(){
+  const me={...myCard(),me:true},fr=S.friends||[],curW=dkey(weekStart(new Date()));
+  const wkOf=f=>f.me||weekKey(f.d)===curW?f.k:0; // an old code says nothing about this week
+  const ago=d=>Math.round((new Date(dkey(new Date())+'T12:00')-new Date(d+'T12:00'))/864e5);
+  const list=[me,...fr].sort(LB==='all'?(a,b)=>b.x-a.x:(a,b)=>(wkOf(b)/b.g)-(wkOf(a)/a.g)||b.x-a.x);
+  const medal=i=>['🥇','🥈','🥉'][i]||String(i+1);
+  const rows=list.map((f,i)=>{const k=rankOf(f.x).r,old=!f.me&&ago(f.d)>=7;
+    return `<li class="${f.me?'me':''}"><span class="pos">${medal(i)}</span><span class="nm">${esc(f.n)}${f.me?' (אני)':''}<br>
+    <span class="muted small">${k.ic} ${k.n} · ${f.w} אימונים${f.s?` · 🔥${f.s}`:''}${f.t!=null?` · 🎯 ${f.t}`:''}${old?` · ⏳ קוד מלפני ${ago(f.d)} ימים`:''}</span></span>
+    <span class="val">${LB==='all'?nf(f.x)+' XP':`${wkOf(f)}/${f.g}${wkOf(f)>=f.g?' ✅':''}`}</span>${f.me?'':`<button class="x" data-del="${esc(f.i)}" title="הסרה">✕</button>`}</li>`}).join('');
+  const k=rankOf(me.x).r, code=myCode();
+  const msg=`💪 בוא/י להתאמן איתי ב"המאמן שלי"! אני בדרגת ${k.ic} ${k.n} עם ${nf(me.x)} XP.\nהקוד שלי (להדביק בלשונית "חברים"):\n${code}`;
+  return `<h1>חברים 👥</h1><p class="muted" style="margin:0 0 14px">מתאמנים ביחד, מתחרים בטבלה ודוחפים אחד את השני.</p>
+  <div class="card"><h2>🏆 טבלת הדירוג</h2>
+   <div class="seg"><button data-lb="all" class="${LB==='all'?'on':''}">כל הזמנים (XP)</button><button data-lb="week" class="${LB==='week'?'on':''}">השבוע (יעד אימונים)</button></div>
+   <ul class="exlist lb">${rows}</ul>
+   ${fr.length?'<p class="muted small" style="margin:0">🏁 <b>אתגר השבוע:</b> מי עומד ראשון ביעד האימונים השבועי שלו? כדאי לשלוח קוד מעודכן אחרי כל אימון.</p>':'<p class="muted small" style="margin:0">עוד אין חברים בטבלה. שולחים את הקוד למטה לחברים, ומדביקים כאן את הקוד שלהם.</p>'}</div>
+  <div class="card"><h2>➕ הוספת חבר/ה</h2><p class="muted small" style="margin:0 0 8px">להדביק כאן את ההודעה או הקוד שחבר/ה שלח/ה. אותו קוד מעדכן חבר/ה שכבר קיים/ת.</p>
+   <textarea id="fcode" dir="auto" placeholder="FIT1-…"></textarea><button class="btn sm" id="fadd" style="margin-top:8px">הוספה / עדכון</button></div>
+  <div class="card"><h2>📤 הקוד שלי</h2>
+   ${S.profile.name?'':`<div class="field" style="margin-bottom:10px"><label for="fname">השם שיופיע אצל חברים</label><div class="row" style="flex-wrap:nowrap"><input type="text" id="fname" placeholder="השם שלך"><button class="btn sm" id="fsave">שמירה</button></div></div>`}
+   <p class="muted small" style="margin:0">הקוד כולל את השם, הדרגה וסיכום האימונים — בלי שום מידע אחר. הוא מתעדכן אחרי כל אימון.</p>
+   <div class="codebox" id="mycode">${code}</div>
+   <div class="row"><button class="btn sm" id="fcopy">📋 העתקה</button><a class="btn soft sm" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">💬 שליחה בווטסאפ</a></div></div>`;
+}
+function bindFriends(){
+  app.querySelectorAll('[data-lb]').forEach(b=>b.onclick=()=>{LB=b.dataset.lb;render()});
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const f=(S.friends||[]).find(x=>x.i===b.dataset.del);if(f&&confirm(`להסיר את ${f.n} מהטבלה?`)){S.friends=S.friends.filter(x=>x!==f);save();render()}});
+  document.getElementById('fadd').onclick=()=>{
+    const res=parseCode(document.getElementById('fcode').value);
+    if(res.err)return toast(res.err,3500);
+    const f=res.f;if(f.i===myUid())return toast('זה הקוד שלך 🙂 צריך את הקוד של החבר/ה');
+    S.friends=S.friends||[];const ex=S.friends.findIndex(x=>x.i===f.i);
+    if(ex>=0)S.friends[ex]=f;else S.friends.push(f);
+    save();render();toast(ex>=0?`${f.n} עודכן/ה בטבלה ✓`:`${f.n} נוסף/ה לטבלה! 🎉`);
+  };
+  document.getElementById('fcopy').onclick=async()=>{
+    const t=document.getElementById('mycode').textContent;
+    try{await navigator.clipboard.writeText(t);toast('הקוד הועתק ✓')}
+    catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('mycode'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast('הקוד הועתק ✓')}catch(_){toast('לסמן את הקוד ולהעתיק עם Ctrl+C')}}
+  };
+  const fs=document.getElementById('fsave');
+  if(fs)fs.onclick=()=>{const v=document.getElementById('fname').value.trim().slice(0,30);if(!v)return;S.profile.name=v;save();render();toast('נשמר ✓')};
+}
+
+function chips(name,opts,val){return `<div class="chips">${opts.map(([v,l,s])=>`<label><input type="radio" name="${name}" value="${v}" ${String(v)===String(val)?'checked':''}><span>${l}${s?`<small>${s}</small>`:''}</span></label>`).join('')}</div>`}
+function viewSetup(first){
+  const p=S.profile||{name:'',goal:'fitness',level:0,days:3,minutes:30,equip:'none'};
+  return `${first?`<div class="hero"><div class="bigic">🏋️</div><h1 style="margin-top:10px">היי! אני המאמן האישי שלך</h1><p class="muted">כמה שאלות קצרות, ואבנה לך תוכנית אימונים מותאמת שאפשר לעשות בבית.</p></div>`:'<h1>הגדרות</h1><p class="muted" style="margin:0 0 14px">שינוי כאן מעדכן את התוכנית מיד. ההיסטוריה נשמרת.</p>'}
+  <form class="card" id="setup">
+   <div class="field"><label for="nm">איך לקרוא לך?</label><input type="text" id="nm" name="name" value="${esc(p.name)}" placeholder="שם (לא חובה)"></div>
+   <div class="field"><span class="lbl">מה המטרה העיקרית?</span>${chips('goal',[['fatloss','🔥 ירידה במשקל','שריפת קלוריות'],['fitness','❤️ כושר כללי','סיבולת ובריאות'],['strength','💪 כוח ושריר','חיזוק וחיטוב'],['mass','🍗 מסה','עלייה במסת שריר']],p.goal)}</div>
+   <div class="field"><span class="lbl">מה רמת הכושר היום?</span>${chips('level',[[0,'מתחיל/ה','מעט או בלי ספורט'],[1,'בינוני/ת','מתאמן/ת לפעמים'],[2,'מתקדם/ת','מתאמן/ת קבוע']],p.level)}</div>
+   <div class="field"><span class="lbl">כמה אימונים בשבוע?</span>${chips('days',[2,3,4,5,6].map(d=>[d,d+' ימים']),p.days)}</div>
+   <div class="field"><span class="lbl">כמה זמן לכל אימון?</span>${chips('minutes',[[15,'15 דק׳'],[30,'30 דק׳'],[45,'45 דק׳']],p.minutes)}</div>
+   <div class="field"><span class="lbl">איזה ציוד יש?</span>${chips('equip',[['none','🙌 בלי ציוד','משקל גוף בלבד'],['db','🏋️ משקולות יד','זוג משקולות']],p.equip)}</div>
+   ${first?'':`<div class="field"><div class="switch"><span class="lbl" style="margin:0">🔊 הנחיות קוליות בעברית בזמן אימון</span><input type="checkbox" id="voice" ${S.voice?'checked':''} style="width:22px;height:22px"></div>
+   <div id="voiceStatus" style="margin:10px 0">${voiceStatus()}</div>
+   <button type="button" class="btn ghost sm" id="vtest">🔈 בדיקת קול</button></div>
+   <div class="field"><div class="switch"><span class="lbl" style="margin:0">⏭️ מעבר אוטומטי לתרגיל הבא</span><input type="checkbox" id="autonext" ${S.autoNext?'checked':''} style="width:22px;height:22px"></div>
+   <p class="muted small" style="margin:6px 0 0">כבוי: אין מעבר לבד. גם כשהטיימר נגמר, ממשיכים רק בלחיצה על "הבא".</p></div>`}
+   <button class="btn block" type="submit">${first?'בניית התוכנית שלי ←':'שמירה'}</button>
+   <p class="muted small" style="margin:12px 0 0">⚠️ במקרה של בעיה רפואית, הריון או פציעה — כדאי להתייעץ עם רופא/ה לפני תחילת אימונים.</p>
+  </form>
+  ${first?'':`<div class="card"><h2>🩺 בדיקת מערכת</h2><p class="muted small">בודק שההנחיות הקוליות בעברית עובדות במחשב הזה.</p><div id="diag"></div><button type="button" class="btn soft sm" id="diagbtn" style="margin-top:8px">הרצת בדיקה</button></div>
+  <div class="card"><h2>איפוס</h2><p class="muted small">מחיקת הפרופיל וכל היסטוריית האימונים מהדפדפן הזה.</p><button class="btn ghost sm" id="reset">איפוס כל הנתונים</button></div>`}`;
+}
+function bindSetup(first){
+  const f=document.getElementById('setup');
+  f.onsubmit=e=>{
+    e.preventDefault();const d=new FormData(f);
+    S.profile={name:(d.get('name')||'').trim().slice(0,30),goal:d.get('goal'),level:+d.get('level'),days:+d.get('days'),minutes:+d.get('minutes'),equip:d.get('equip'),createdAt:S.profile?S.profile.createdAt:Date.now()};
+    const v=document.getElementById('voice');if(v)S.voice=v.checked;
+    const an=document.getElementById('autonext');if(an)S.autoNext=an.checked;
+    save();TAB='today';render();window.scrollTo(0,0);toast(first?'התוכנית מוכנה! יאללה מתחילים 💪':'נשמר ✓');
+  };
+  const vt=document.getElementById('vtest');
+  if(vt)vt.onclick=()=>{loadVoices();if(HEV)speak('שלום! אני המאמן האישי שלך. יאללה, מתחילים להתאמן.',true);else toast('אין קול עברי במחשב — ההוראות מופיעות למעלה')};
+  const db=document.getElementById('diagbtn');if(db)db.onclick=runDiag;
+  const r=document.getElementById('reset');
+  if(r)r.onclick=()=>{if(confirm('למחוק את כל הנתונים? אי אפשר לבטל.')){S={profile:null,history:[],intensity:1,voice:true};save();render()}};
+}
+
+/* ---------- audio & voice ---------- */
+let AC=null;
+function beep(f=880,d=.15){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.18,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+/* Hebrew voice only — never fall back to an English voice reading Hebrew */
+let HEV=null;
+function loadVoices(){
+  try{
+    const he=speechSynthesis.getVoices().filter(v=>/^(he|iw)/i.test(v.lang||''));
+    HEV=he.find(v=>/natural|online/i.test(v.name))||he[0]||null;
+  }catch(e){HEV=null}
+  const el=document.getElementById('voiceStatus');if(el)el.innerHTML=voiceStatus();
+}
+if('speechSynthesis' in window){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}}
+let UTT=null, coachT=null;
+function coachSay(t){ // everything the coach says is also shown on screen
+  const el=document.getElementById('pcoach');if(!el||/^\d+$/.test(t))return;
+  el.textContent='🗣️ '+t;el.classList.add('show');clearTimeout(coachT);coachT=setTimeout(()=>el.classList.remove('show'),5000);
+}
+function speak(t,force){
+  t=String(t).replace(/\s+/g,' ').trim();if(!t)return;
+  coachSay(t);
+  if((!S.voice&&!force)||!HEV)return;
+  try{
+    const busy=speechSynthesis.speaking||speechSynthesis.pending;if(busy)speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);u.voice=HEV;u.lang=HEV.lang;u.rate=.95;UTT=u; // keep a reference (Chrome/Edge GC bug)
+    setTimeout(()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}},busy?120:0); // speaking right after cancel() gets dropped
+  }catch(e){}
+}
+function voiceStatus(){
+  if(!('speechSynthesis' in window))return `<p class="small muted" style="margin:0">הדפדפן הזה לא תומך בהקראה קולית.</p>`;
+  if(HEV)return `<p class="small" style="margin:0">✅ קול עברי פעיל: <b>${esc(HEV.name)}</b></p>`;
+  return `<div class="tip" style="background:var(--rest-soft)"><b>⚠️ לא נמצא קול בעברית במחשב הזה.</b> בלי קול עברי ההנחיות לא יוקראו. שתי דרכים לתקן:
+  <ol style="margin:8px 0 0;padding-inline-start:20px">
+   <li><b>הכי פשוט:</b> לפתוח את האתר בדפדפן <b>Microsoft Edge</b>. יש בו קולות עבריים מובנים (חילה / אבי).</li>
+   <li>או להתקין קול עברי ב-Windows: <b>הגדרות ← זמן ושפה ← דיבור ← הוספת קולות ← עברית</b>, ואז לסגור ולפתוח מחדש את הדפדפן.</li>
+  </ol></div>`;
+}
+
+/* ---------- workout player ---------- */
+const PL=document.getElementById('player');
+let P=null, wakeLock=null;
+const CHEERS=['יאללה, ממשיכים!','חזק!','כל חזרה נחשבת!','לא לוותר!','את הכוח בונים עכשיו!','עוד קצת, זה משתלם!'];
+const PRAISE=['טכניקה מצוינת!','בדיוק ככה!','יפה מאוד!','תנועה נקייה!'];
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+function speakSoft(t){try{if(speechSynthesis.speaking)return}catch(e){}speak(t)}
+
+async function startWorkout(idx){
+  beep(1,.01);
+  const w=buildWorkout(idx), steps=[];
+  WARM.forEach(x=>steps.push({type:'work',phase:'🔥 חימום',ex:x,kind:'time',amount:30}));
+  w.items.forEach((it,ei)=>{for(let s=1;s<=it.sets;s++){
+    steps.push({type:'work',phase:`תרגיל ${ei+1} מתוך ${w.items.length} · סט ${s}/${it.sets}`,ex:it.ex,kind:it.ex.k,amount:it.amount,set:s,sets:it.sets,ei,nEx:w.items.length});
+    if(!(ei===w.items.length-1&&s===it.sets))steps.push({type:'rest',kind:'time',amount:it.rest});
+  }});
+  COOL.forEach(x=>steps.push({type:'work',phase:'🧘 שחרור ומתיחות',ex:x,kind:'time',amount:30}));
+  P={w,idx,steps,i:0,start:Date.now(),paused:false,timer:null,left:0,cheerT:null,halfSaid:false};
+  TECH={};
+  PL.innerHTML=`<div class="top" id="ptop"></div><div class="mid" id="pmid"></div><div class="coach" id="pcoach"></div><div class="bot" id="pbot"></div>`;
+  PL.classList.add('show');document.body.style.overflow='hidden';
+  try{if('wakeLock' in navigator)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}
+  go(0);
+  cancelAnimationFrame(demoRaf);demoRaf=requestAnimationFrame(demoLoop);
+  if(S.voice&&!HEV)toast('אין קול עברי במחשב, אז אין הקראה. איך מתקנים: בלשונית "הגדרות"');
+}
+function nextWork(i){for(let j=i+1;j<P.steps.length;j++)if(P.steps[j].type==='work')return P.steps[j];return null}
+const stepTarget=st=>st.amount*(st.ex.u&&st.kind==='reps'?2:1);
+function go(i){
+  clearInterval(P.timer);clearTimeout(P.cheerT);P.i=i;P.paused=false;P.waiting=false;
+  if(i>=P.steps.length)return finish();
+  const st=P.steps[i];P.left=st.kind==='time'?st.amount:null;
+  drawStep();
+  if(st.type==='rest'){
+    const n=nextWork(i),prev=P.steps[i-1],chk=prev&&prev.ei!=null&&prev.set===prev.sets&&CUES[prev.ex.id];
+    speak(`מנוחה ${st.amount} שניות. ${chk?'בינתיים — בדיקת טכניקה על המסך. ':''}הבא: ${n?n.ex.n:''}`);
+  }
+  else{
+    let extra='';
+    if(st.ei!=null){
+      if(!P.halfSaid&&i>=P.steps.length/2){P.halfSaid=true;extra='חצי אימון מאחוריך! ממשיכים חזק.'}
+      else if(st.ei===st.nEx-1&&st.set===1)extra='תרגיל אחרון! לתת הכל.';
+      else if(st.set===st.sets&&st.sets>1)extra='סט אחרון!';
+      else if(Math.random()<.3)extra=pickR(CHEERS);
+    }
+    speak(`${st.ex.n}. ${st.kind==='reps'?st.amount+' חזרות':st.amount+' שניות'}. ${extra}`);
+    scheduleCues(st);
+  }
+  if(P.left!=null)P.timer=setInterval(tick,1000);
+}
+function tick(){
+  if(P.paused)return;
+  P.left--;const st=P.steps[P.i];
+  if(P.left<=0){
+    clearInterval(P.timer);beep(990,.35);
+    if(S.autoNext)return go(P.i+1);
+    P.left=0;P.waiting=true;drawStep(); // wait for the user to press "next"
+    speak(st.type==='rest'?'המנוחה נגמרה. ללחוץ על הבא כשמוכנים':'הזמן נגמר! כל הכבוד. ללחוץ על הבא');
+    return;
+  }
+  if(P.left<=3)beep(660,.12);
+  else if(st.type==='rest'&&P.left===10)speak('עוד עשר שניות');
+  else if(st.type==='work'&&st.amount>=30&&P.left===Math.floor(st.amount/2))speakSoft('חצי דרך!');
+  else if(st.type==='work'&&st.amount>=40&&P.left===Math.round(st.amount/4))speakSoft(pickR(CHEERS));
+  const n=document.getElementById('pnum');if(n)n.textContent=fmt(P.left);
+}
+function scheduleCues(st){ // every ~9s: a technique cue, then a motivation line, alternating
+  const cues=CUES[st.ex.id]||[];let n=0;
+  const next=()=>{
+    if(!P||P.steps[P.i]!==st||n>=8)return;
+    if(!P.paused&&!P.waiting){const c=n%2===0&&cues.length?cues[(n/2)%cues.length]:pickR(CHEERS);showCue(c);speakSoft(c)}
+    n++;P.cheerT=setTimeout(next,9000);
+  };
+  P.cheerT=setTimeout(next,6000);
+}
+function showCue(t){PL.querySelectorAll('.cue').forEach(el=>el.classList.toggle('on',el.textContent===t))}
+function cueList(ex){
+  const c=CUES[ex.id]||(ex.tip?[ex.tip]:[]);
+  return `<div class="how">${ex.how}</div>${c.length?`<div class="cues"><div class="muted small" style="margin-bottom:6px">💡 דגשים לטכניקה</div>${c.map(x=>`<div class="cue">${x}</div>`).join('')}</div>`:''}`;
+}
+function drawStep(){
+  const st=P.steps[P.i], pct=Math.round(P.i/P.steps.length*100), rest=st.type==='rest';
+  PL.classList.toggle('rest',rest);
+  document.getElementById('ptop').innerHTML=`<div class="row between"><b>${P.w.title}</b><button class="x" id="pquit">✕ יציאה</button></div><div class="prog"><div style="width:${pct}%"></div></div>`;
+  let mid,bot;
+  if(rest){
+    const n=nextWork(P.i),prev=P.steps[P.i-1],chk=prev&&prev.ei!=null&&prev.set===prev.sets?checkCard(prev.ex):'';
+    mid=`<div class="phase">מנוחה 😮‍💨</div><div class="num" id="pnum">${P.waiting?'✓':fmt(P.left)}</div><div class="unit">${P.waiting?'המנוחה נגמרה — ממשיכים כשמוכנים':'שניות'}</div>
+    ${chk}
+    ${n?`<div class="nextup row" style="flex-wrap:nowrap;gap:10px"><svg class="demo sm" data-ex="${n.ex.id}" viewBox="0 -36 240 216" aria-hidden="true"></svg><div style="text-align:right">הבא: <b>${n.ex.n}</b><br><span class="muted small">${n.kind==='reps'?n.amount+' חזרות':n.amount+' שניות'}</span></div></div>`:''}`;
+    bot=`<button class="btn ghost" id="padd">+15 שנ׳</button><button class="btn" id="pskip" style="background:var(--rest);color:#fff">${P.waiting?'הבא ←':'דילוג ←'}</button>`;
+  }else{
+    const reps=st.kind==='reps';
+    mid=`<div class="phase">${st.phase}</div><svg class="demo" data-ex="${st.ex.id}" viewBox="0 -36 240 216" role="img" aria-label="הדגמה של ${st.ex.n}"></svg><div class="exname">${st.ex.n}</div>
+    <div class="num" id="pnum">${reps?st.amount:P.waiting?'✓':fmt(P.left)}</div><div class="unit">${P.waiting?'הזמן נגמר — כל הכבוד!':(reps?'חזרות':'שניות')+(st.ex.u?' · '+st.ex.u:'')}</div>
+    ${cueList(st.ex)}`;
+    bot=reps?`<button class="btn ghost" id="pskip" style="flex:.5">דילוג</button><button class="btn" id="pdone">✓ סיימתי</button>`
+            :P.waiting?`<button class="btn" id="pskip">✓ הבא ←</button>`
+            :`<button class="btn ghost" id="ppause">${P.paused?'▶ המשך':'⏸ השהיה'}</button><button class="btn" id="pskip">דילוג ←</button>`;
+  }
+  document.getElementById('pmid').innerHTML=mid;document.getElementById('pbot').innerHTML=bot;
+  const on=(id,fn)=>{const e=document.getElementById(id);if(e)e.onclick=fn};
+  on('pquit',()=>{if(confirm('לצאת מהאימון? ההתקדמות באימון הזה לא תישמר.'))closePlayer()});
+  on('pskip',()=>go(P.i+1));
+  bindChecks();
+  on('pdone',()=>{beep(880,.12);go(P.i+1)});
+  on('padd',()=>{P.left+=15;if(P.waiting){P.waiting=false;P.timer=setInterval(tick,1000);drawStep()}else document.getElementById('pnum').textContent=fmt(P.left)});
+  on('ppause',e=>{P.paused=!P.paused;e.currentTarget.textContent=P.paused?'▶ המשך':'⏸ השהיה'});
+}
+/* ---------- technique self-check (in the rest after the last set of each exercise) ---------- */
+let TECH={};
+function techScore(t){const a=t.a.filter(v=>v!=null);return a.length?Math.round(40+60*a.filter(Boolean).length/a.length):null}
+function checkCard(ex){
+  const cues=CUES[ex.id];if(!cues)return '';
+  const t=TECH[ex.id]||(TECH[ex.id]={n:ex.n,a:cues.map(()=>null)}),s=techScore(t);
+  return `<div class="card check"><div class="row between"><b>🎯 בדיקת טכניקה: ${ex.n}</b><span class="grade ${s==null?'':gcls(s)}" id="chkscore">${s==null?'–':s}</span></div>
+   <div class="muted small" style="margin:2px 0 6px">על מה הצלחת לשמור? ✓ כן · ✗ לא</div>
+   ${cues.map((c,i)=>`<div class="chk"><span>${c}</span><span class="yn"><button type="button" data-ex="${ex.id}" data-i="${i}" data-v="1" class="${t.a[i]===true?'on y':''}" aria-label="כן">✓</button><button type="button" data-ex="${ex.id}" data-i="${i}" data-v="0" class="${t.a[i]===false?'on n':''}" aria-label="לא">✗</button></span></div>`).join('')}</div>`;
+}
+function bindChecks(){
+  PL.querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{
+    const t=TECH[b.dataset.ex],v=b.dataset.v==='1';t.a[+b.dataset.i]=v;
+    b.parentNode.querySelectorAll('button').forEach(x=>x.className='');b.className='on '+(v?'y':'n');
+    const s=techScore(t),el=document.getElementById('chkscore');el.textContent=s;el.className='grade '+gcls(s);
+  });
+}
+async function runDiag(){
+  const out=document.getElementById('diag');if(!out)return;
+  const ua=navigator.userAgent,rows=[['🌐 דפדפן',/Edg\//.test(ua)?'Microsoft Edge ✅':/Chrome\//.test(ua)?'Chrome':'אחר — מומלץ Edge'],['🔊 קול עברי','⏳ בודק…']];
+  const show=()=>out.innerHTML='<ul class="hist">'+rows.map(r=>`<li><span>${r[0]}</span><span style="text-align:left">${r[1]}</span></li>`).join('')+'</ul>';
+  show();await new Promise(r=>setTimeout(r,600));loadVoices();
+  rows[1][1]=HEV?'✅ '+esc(HEV.name):'❌ לא נמצא — לפתוח ב-Edge';show();
+  if(HEV)speak('הבדיקה הסתיימה. אם שמעת אותי — הקול עובד!',true);
+}
+
+const gcls=s=>s>=90?'ga':s>=75?'gb':s>=60?'gc':'gd';
+function techRows(){ // issue = first cue the user said they didn't keep
+  return Object.entries(TECH).map(([id,t])=>({id,n:t.n,s:techScore(t),issue:(CUES[id]||[]).find((c,i)=>t.a[i]===false)||''})).filter(r=>r.s!=null);
+}
+
+function finish(){
+  clearInterval(P.timer);clearTimeout(P.cheerT);
+  PL.classList.remove('rest');
+  // the last exercise has no rest after it, so its technique check comes here
+  const last=[...P.steps].reverse().find(s=>s.ei!=null);
+  if(last&&CUES[last.ex.id]&&!P.lastChecked){
+    P.lastChecked=true;
+    document.getElementById('ptop').innerHTML='';
+    document.getElementById('pmid').innerHTML=`<div class="exname">כמעט סיימנו! 🎯</div><p class="muted">רגע לפני הסיכום — בדיקת טכניקה לתרגיל האחרון</p>${checkCard(last.ex)}`;
+    document.getElementById('pbot').innerHTML='<button class="btn" id="pfin">לסיכום האימון ←</button>';
+    bindChecks();document.getElementById('pfin').onclick=summary;
+    speak('כמעט סיימנו! לסמן על מה הצלחת לשמור בתרגיל האחרון.');
+    return;
+  }
+  summary();
+}
+function summary(){
+  const m=Math.max(1,Math.round((Date.now()-P.start)/60000));
+  const rows=techRows(), avg=rows.length?Math.round(rows.reduce((a,r)=>a+r.s,0)/rows.length):null;
+  const fix=rows.filter(r=>r.s<90&&r.issue).sort((a,b)=>a.s-b.s).slice(0,3);
+  const rep=rows.length?`<div class="report card"><div class="row between"><h2 style="margin:0">🎯 ציון טכניקה</h2><span class="grade ${gcls(avg)}">${avg}</span></div>
+    <ul class="exlist">${rows.map(r=>`<li><span class="nm">${r.n}<br><span class="muted small">${r.issue?'⚠️ '+r.issue:'✓ בלי הערות'}</span></span><span class="grade ${gcls(r.s)}">${r.s}</span></li>`).join('')}</ul>
+    <div class="tip">${fix.length?'<b>🎯 מה לשפר באימון הבא:</b><ul style="margin:6px 0 0;padding-inline-start:20px">'+fix.map(r=>`<li><b>${r.n}</b> — ${r.issue}</li>`).join('')+'</ul>':'🌟 טכניקה מצוינת בכל התרגילים שנבדקו!'}</div></div>`
+    :`<div class="report tip" style="background:var(--rest-soft)">🎯 <b>אין ציון טכניקה באימון הזה</b> — לא סומנה בדיקת טכניקה. במנוחה שאחרי כל תרגיל אפשר לסמן ✓/✗ על הדגשים ולקבל ציון ומה לשפר.</div>`;
+  speak(`סיימת! כל הכבוד. ${avg!=null?`ציון הטכניקה שלך: ${avg}. ${fix.length?`הכי חשוב לשפר: ${fix[0].n}. ${fix[0].issue}.`:'טכניקה מצוינת!'}`:''} איך היה האימון?`);
+  document.getElementById('ptop').innerHTML='';document.getElementById('pbot').innerHTML='';
+  const xBefore=totalXP();S.history.push({d:dkey(new Date()),m,tech:rows});const gain=totalXP()-xBefore;S.history.pop();
+  document.getElementById('pmid').innerHTML=`<div class="bigic" style="font-size:72px">🏆</div><div class="exname">אימון הושלם!</div><p class="muted">${P.w.title} · ${m} דקות</p>
+  <div class="pill" style="font-size:18px;font-weight:800;color:var(--accent);border-color:var(--accent);padding:6px 16px">+${gain} XP</div>${rep}
+  <p style="margin-bottom:0"><b>איך היה?</b> לפי התשובה אתאים את האימון הבא.</p>
+  <div class="rate"><button class="btn ghost" data-r="easy">😎 קל מדי — להעלות את הרף</button><button class="btn" data-r="ok">👌 בדיוק</button><button class="btn ghost" data-r="hard">🥵 קשה מדי — להוריד קצת</button></div>`;
+  PL.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{
+    const r=b.dataset.r;
+    S.intensity=Math.min(1.5,Math.max(0.7,+(S.intensity+(r==='easy'?0.1:r==='hard'?-0.1:0.03)).toFixed(2)));
+    const rb=rankOf(totalXP()).i;
+    S.history.push({d:dkey(new Date()),t:P.w.title,m,r,idx:P.idx,tech:rows});save();
+    const ra=rankOf(totalXP());
+    closePlayer();TAB='today';render();
+    if(ra.i>rb){toast(`🎉 עלית דרגה! עכשיו: ${ra.r.ic} ${ra.r.n}`,5000);speak(`כל הכבוד! עלית לדרגת ${ra.r.n}!`,false)}
+    else toast(`+${gain} XP · `+(r==='easy'?'באימון הבא נעלה את העומס 💪':r==='hard'?'בפעם הבאה קצת יותר בקלות 🙏':'ממשיכים להתקדם 🔥'),3500);
+  });
+}
+function closePlayer(){if(P){clearInterval(P.timer);clearTimeout(P.cheerT)}cancelAnimationFrame(demoRaf);P=null;PL.classList.remove('show','rest');PL.innerHTML='';document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}try{wakeLock&&wakeLock.release()}catch(e){}wakeLock=null}
+
+render();
+</script>
+</body>
+</html>
